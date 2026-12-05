@@ -208,3 +208,25 @@ Committed the current local game and transcript changes and added a GitHub Actio
 **Response**
 
 Moved and enlarged the eyes, pupils, and catchlights so they are visible on the front of the head, and kept all three aligned during blinks. Added age-based body proportions so babies and children remain rounder while teen, adult, and elder dragons grow progressively taller and leaner.
+
+## 18. Maintain Playwright Browser Tests
+
+**Prompt**
+
+> Have you been using playright tests on this game? If so where are they stored? Can they be written into a test sub folder and maintained with each iteration, please?
+
+**Response**
+
+Added a repeatable Playwright setup under `tests/` with four core browser scenarios: egg-drawer selection and pricing, oven turn handling, hatching persistence, and mobile layout. Added `package.json`, `playwright.config.js`, test instructions in `tests/README.md`, and a GitHub Actions workflow that runs Playwright on pushes and pull requests.
+
+## 19. Resume Test Setup
+
+**Prompt**
+
+> Will adding node invalidate the hosting conditions on github pages?
+>
+> Can you resume please?
+
+**Response**
+
+Adding Node only adds test tooling and does not invalidate GitHub Pages hosting. The repository now separates Playwright test dependencies and CI from the static `index.html` Pages artifact. The browser timing test was changed to use a deterministic turn-ready state, and all new test/configuration files passed editor validation. A browser page was not available for the final live rerun, and Node/npm are not installed locally, so `npm test` still needs to be run in a Node-enabled environment or GitHub Actions.
